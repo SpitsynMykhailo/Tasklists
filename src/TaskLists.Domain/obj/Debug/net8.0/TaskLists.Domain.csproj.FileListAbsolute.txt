@@ -1,0 +1,11 @@
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\bin\Debug\net8.0\TaskLists.Domain.deps.json
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\bin\Debug\net8.0\TaskLists.Domain.dll
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\bin\Debug\net8.0\TaskLists.Domain.pdb
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\obj\Debug\net8.0\TaskLists.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\obj\Debug\net8.0\TaskLists.Domain.AssemblyInfoInputs.cache
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\obj\Debug\net8.0\TaskLists.Domain.AssemblyInfo.cs
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\obj\Debug\net8.0\TaskLists.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\obj\Debug\net8.0\TaskLists.Domain.dll
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\obj\Debug\net8.0\refint\TaskLists.Domain.dll
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\obj\Debug\net8.0\TaskLists.Domain.pdb
+C:\Users\Edge\Desktop\tasklists\src\TaskLists.Domain\obj\Debug\net8.0\ref\TaskLists.Domain.dll

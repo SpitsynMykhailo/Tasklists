@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\TaskLists.Api.props" />
+</Project>

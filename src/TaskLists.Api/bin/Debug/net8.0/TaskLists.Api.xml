@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TaskLists.Api</name>
+    </assembly>
+    <members>
+        <member name="M:TaskLists.Api.Controllers.TaskListsController.Create(TaskLists.Application.TaskLists.CreateTaskListRequest,System.Threading.CancellationToken)">
+            <summary>
+            Створює новий список задач для поточного користувача.
+            </summary>
+            <remarks>
+            Приклад запиту:
+            POST /api/tasklists
+            {
+              "name": "Мій список"
+            }
+            </remarks>
+            <param name="request">Модель з назвою списку (1–255 символів)</param>
+            <param name="ct">Токен відміни</param>
+            <response code="201">Список створено</response>
+            <response code="400">Некоректні дані</response>
+        </member>
+        <member name="M:TaskLists.Api.Controllers.TaskListsController.GetPaged(System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Повертає сторінку списків задач (id та назва), відсортованих від нових до старих.
+            </summary>
+            <param name="page">Номер сторінки (починаючи з 1)</param>
+            <param name="pageSize">Кількість елементів на сторінці</param>
+            <param name="ct">Токен відміни</param>
+            <response code="200">Повернено сторінку списків</response>
+        </member>
+        <member name="M:TaskLists.Api.Controllers.TaskListsController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Повертає один список задач за ідентифікатором.
+            </summary>
+            <param name="id">Ідентифікатор списку</param>
+            <param name="ct">Токен відміни</param>
+            <response code="200">Список знайдено</response>
+            <response code="403">Немає доступу</response>
+            <response code="404">Список не знайдено</response>
+        </member>
+        <member name="M:TaskLists.Api.Controllers.TaskListsController.Update(System.Guid,TaskLists.Application.TaskLists.UpdateTaskListRequest,System.Threading.CancellationToken)">
+            <summary>
+            Оновлює назву списку задач.
+            </summary>
+            <param name="id">Ідентифікатор списку</param>
+            <param name="request">Нова назва списку</param>
+            <param name="ct">Токен відміни</param>
+            <response code="200">Список оновлено</response>
+            <response code="403">Немає доступу</response>
+            <response code="404">Список не знайдено</response>
+        </member>
+        <member name="M:TaskLists.Api.Controllers.TaskListsController.Delete(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Видаляє список задач.
+            </summary>
+            <param name="id">Ідентифікатор списку</param>
+            <param name="ct">Токен відміни</param>
+            <response code="204">Список видалено</response>
+            <response code="403">Немає доступу</response>
+            <response code="404">Список не знайдено</response>
+        </member>
+        <member name="T:TaskLists.Api.Controllers.TaskListSharesController">
+            <summary>
+            Операції шарингу списків задач (додавання/перегляд/видалення доступів).
+            </summary>
+        </member>
+        <member name="M:TaskLists.Api.Controllers.TaskListSharesController.AddShare(System.Guid,TaskLists.Application.TaskLists.ShareWithUserRequest,System.Threading.CancellationToken)">
+            <summary>
+            Додає зв’язок (шаринг) списку задач з указаним користувачем.
+            </summary>
+            <remarks>
+            Тіло запиту:
+            {
+              "userId": "22222222-2222-2222-2222-222222222222"
+            }
+            Ліміт: не більше 3 користувачів. Заборонено додавати власника або дублювати доступ.
+            Доступ до операції: власник або користувач, що вже має доступ.
+            </remarks>
+            <param name="listId">Ідентифікатор списку задач</param>
+            <param name="request">Користувач, якому надається доступ</param>
+            <param name="ct">Токен відміни</param>
+            <response code="204">Доступ надано</response>
+            <response code="400">Некоректний запит (власник/дублікат)</response>
+            <response code="403">Перевищено ліміт або немає доступу</response>
+            <response code="404">Список не знайдено</response>
+        </member>
+        <member name="M:TaskLists.Api.Controllers.TaskListSharesController.GetShares(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Повертає всіх користувачів, яким надано доступ до списку.
+            </summary>
+            <param name="listId">Ідентифікатор списку задач</param>
+            <param name="ct">Токен відміни</param>
+            <response code="200">Масив користувачів, яким надано доступ</response>
+            <response code="403">Немає доступу</response>
+            <response code="404">Список не знайдено</response>
+        </member>
+        <member name="M:TaskLists.Api.Controllers.TaskListSharesController.RemoveShare(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Прибирає доступ користувача до списку задач.
+            </summary>
+            <param name="listId">Ідентифікатор списку задач</param>
+            <param name="userId">Користувач, у якого забираємо доступ</param>
+            <param name="ct">Токен відміни</param>
+            <response code="204">Доступ прибрано</response>
+            <response code="403">Немає доступу</response>
+            <response code="404">Список не знайдено</response>
+        </member>
+    </members>
+</doc>
